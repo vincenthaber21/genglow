@@ -2251,6 +2251,7 @@ def view_cash_receipt(request, transaction_id):
             'shop_name': shop_name,
             'shop_address': shop_address,
             'shop_phone': shop_phone,
+            'is_admin_or_staff': has_full_access,
         }
         
         return render(request, 'admin_panel/cash_receipt.html', context)
@@ -2320,6 +2321,7 @@ def view_debit_credit_receipt(request, transaction_id):
             'merchant_id': merchant_id,
             'terminal_id': terminal_id,
             'approval_code': approval_code,
+            'is_admin_or_staff': has_full_access,
         }
         
         return render(request, 'admin_panel/debit_credit_receipt.html', context)

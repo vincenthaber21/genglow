@@ -1067,8 +1067,8 @@
             setTimeout(function () {
                 window.print();
             }, 400);
-            {% else %}
-            // Show print modal after a short delay and lock back navigation
+            {% elif not is_admin_or_staff %}
+            // Show print modal after a short delay and lock back navigation (kiosk/member users only)
             setTimeout(function () {
                 document.getElementById('printModal').style.display = 'flex';
                 lockHistory();
